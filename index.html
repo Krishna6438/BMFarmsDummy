@@ -15,6 +15,7 @@
   <meta property="og:title" content="BM Farms | Professional Contract Broiler Poultry Farm">
   <meta property="og:description" content="Established in 2018 in Punjab, BM Farms is a state-of-the-art automated contract broiler poultry farm equipped with Roxell technology.">
   <meta property="og:image" content="assets/images/WhatsApp Image 2026-06-18 at 12.42.13 (22).jpeg">
+  <link rel="preload" as="image" href="assets/images/WhatsApp Image 2026-06-18 at 12.42.13 (20).jpeg" fetchpriority="high">
   
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
@@ -30,7 +31,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -52,9 +53,6 @@
       }
     }
   </script>
-  
-  <!-- AOS (Animate on Scroll) CSS -->
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="assets/css/style.css">
@@ -122,7 +120,7 @@
   <section id="home" class="relative pt-20 overflow-hidden min-h-screen flex items-center no-print">
     <!-- Hero Background Image with Overlay -->
     <div class="absolute inset-0 z-0">
-      <img src="assets/images/WhatsApp Image 2026-06-18 at 12.42.13 (20).jpeg" alt="BM Farms Crop Field Entrance" class="w-full h-full object-cover">
+      <img src="assets/images/WhatsApp Image 2026-06-18 at 12.42.13 (20).jpeg" alt="BM Farms Crop Field Entrance" class="w-full h-full object-cover" loading="eager" fetchpriority="high" decoding="async" width="1280" height="960">
       <div class="absolute inset-0 bg-gradient-to-r from-emerald-950/90 via-emerald-900/80 to-transparent"></div>
       <div class="absolute inset-0 bg-pattern"></div>
     </div>
@@ -1180,18 +1178,6 @@
       <i class="fa-solid fa-chevron-right text-3xl"></i>
     </button>
   </div>
-
-  <!-- AOS Script -->
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    // Initialize AOS Animations
-    AOS.init({
-      duration: 800,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
-  </script>
 
   <!-- Script dependencies -->
   <script src="assets/js/images-data.js"></script>

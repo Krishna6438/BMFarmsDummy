@@ -17,6 +17,11 @@ html {
   color: var(--text-dark);
 }
 
+body > section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1200px;
+}
+
 /* Base custom font configurations */
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Outfit', sans-serif;

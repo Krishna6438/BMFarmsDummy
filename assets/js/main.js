@@ -88,6 +88,7 @@ function initCounters() {
 function initGallery() {
   const filterButtons = document.querySelectorAll('.gallery-filter-btn');
   const galleryGrid = document.getElementById('gallery-grid');
+  const gallerySection = document.getElementById('gallery');
   
   // Lightbox Elements
   const lightbox = document.getElementById('lightbox-modal');
@@ -103,6 +104,7 @@ function initGallery() {
   // We will hold active list of filtered items for lightbox navigation
   let activeGalleryItems = [];
   let currentActiveIndex = 0;
+  let isGalleryRendered = false;
 
   // Filter click binding
   filterButtons.forEach(btn => {
@@ -122,6 +124,7 @@ function initGallery() {
 
   // Render gallery cards based on category
   function renderGallery(category = 'all') {
+    isGalleryRendered = true;
     galleryGrid.innerHTML = '';
     
     // Filter IMAGES dataset (linked in images-data.js)
@@ -165,7 +168,7 @@ function initGallery() {
 
       col.innerHTML = `
         <div class="relative overflow-hidden h-64 bg-gray-50 flex items-center justify-center">
-          <img class="object-cover w-full h-full transform transition duration-500 group-hover:scale-105" src="${imgSrc}" alt="${img.title}" loading="lazy">
+          <img class="object-cover w-full h-full transform transition duration-500 group-hover:scale-105" src="${imgSrc}" alt="${img.title}" loading="lazy" decoding="async" width="640" height="480">
           <div class="absolute inset-0 bg-emerald-900 bg-opacity-0 group-hover:bg-opacity-80 transition duration-300 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100">
             <span class="text-xs font-semibold text-emerald-300 uppercase tracking-widest mb-1">${img.category}</span>
             <h4 class="text-white text-lg font-bold truncate">${img.title}</h4>
@@ -240,8 +243,26 @@ function initGallery() {
     });
   }
 
-  // Initial render
-  renderGallery('all');
+  const renderInitialGallery = () => {
+    if (isGalleryRendered) return;
+    renderGallery('all');
+  };
+
+  // Initial render only when the gallery is close to entering the viewport.
+  if (gallerySection && 'IntersectionObserver' in window) {
+    const galleryObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          renderInitialGallery();
+          obs.disconnect();
+        }
+      });
+    }, { rootMargin: '250px 0px' });
+
+    galleryObserver.observe(gallerySection);
+  } else {
+    renderInitialGallery();
+  }
 }
 
 // 5. Contact Form Handler (Simulated)
